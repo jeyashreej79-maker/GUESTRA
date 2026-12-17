@@ -1,0 +1,81 @@
+"""URL routes for Gemini AI services."""
+
+from django.urls import path
+
+from .views import (
+    AnalyzeVisitorImageView,
+    ClassifyPurposeView,
+    DetectPersonPresenceView,
+    ExtractPdfProfileView,
+    ExtractVisitorDetailsView,
+    GenerateWelcomeAudioView,
+    GenerateWelcomeSpeechView,
+    PdfExtractionJobDetailView,
+    ProcessVisitorCaptureView,
+    SummarizeNotesView,
+    WelcomeAudioStreamView,
+    WelcomeVoicesView,
+)
+
+urlpatterns = [
+    path(
+        "extract-visitor-details/",
+        ExtractVisitorDetailsView.as_view(),
+        name="ai-extract-visitor-details",
+    ),
+    path(
+        "extract-pdf-profile/",
+        ExtractPdfProfileView.as_view(),
+        name="ai-extract-pdf-profile",
+    ),
+    path(
+        "pdf-jobs/<uuid:job_id>/",
+        PdfExtractionJobDetailView.as_view(),
+        name="ai-pdf-job-detail",
+    ),
+    path(
+        "generate-welcome-speech/",
+        GenerateWelcomeSpeechView.as_view(),
+        name="ai-generate-welcome-speech",
+    ),
+    path(
+        "generate-welcome-audio/",
+        GenerateWelcomeAudioView.as_view(),
+        name="ai-generate-welcome-audio",
+    ),
+    path(
+        "welcome-audio/<str:audio_hash>/",
+        WelcomeAudioStreamView.as_view(),
+        name="ai-welcome-audio-stream",
+    ),
+    path(
+        "voices/",
+        WelcomeVoicesView.as_view(),
+        name="ai-welcome-voices",
+    ),
+    path(
+        "analyze-visitor-image/",
+        AnalyzeVisitorImageView.as_view(),
+        name="ai-analyze-visitor-image",
+    ),
+    path(
+        "process-visitor-capture/",
+        ProcessVisitorCaptureView.as_view(),
+        name="ai-process-visitor-capture",
+    ),
+    path(
+        "detect-person-presence/",
+        DetectPersonPresenceView.as_view(),
+        name="ai-detect-person-presence",
+    ),
+    path(
+        "classify-purpose/",
+        ClassifyPurposeView.as_view(),
+        name="ai-classify-purpose",
+    ),
+    path(
+        "summarize-notes/",
+        SummarizeNotesView.as_view(),
+        name="ai-summarize-notes",
+    ),
+]

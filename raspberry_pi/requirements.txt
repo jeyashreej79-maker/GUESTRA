@@ -1,0 +1,6 @@
+opencv-python>=4.10,<5.0
+pyzbar>=0.1.9,<1.0
+requests>=2.32,<3.0
+python-dotenv>=1.0,<2.0
+# Optional for Raspberry Pi GPIO LED indicators:
+# gpiozero>=2.0,<3.0

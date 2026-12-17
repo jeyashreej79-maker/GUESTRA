@@ -1,0 +1,77 @@
+{
+  "demo_users": [
+    {
+      "username": "demo_admin",
+      "email": "admin@igridlab.example",
+      "role": "ADMIN",
+      "note": "Set password via environment or Django createsuperuser/manage.py shell before demo."
+    },
+    {
+      "username": "demo_security",
+      "email": "security@igridlab.example",
+      "role": "SECURITY_STAFF",
+      "note": "Used by Gate Scanner UI and Raspberry Pi entrance client."
+    },
+    {
+      "username": "demo_lab_staff",
+      "email": "host@igridlab.example",
+      "role": "LAB_STAFF",
+      "note": "Views permitted visitor history and operational reports."
+    },
+    {
+      "username": "demo_auditor",
+      "email": "auditor@igridlab.example",
+      "role": "AUDITOR",
+      "note": "Read-only compliance access to audit logs, consents, and reports."
+    }
+  ],
+  "sample_guests": [
+    {
+      "language": "en",
+      "spoken_or_typed_input": "Hello, I am Kavitha Rajan from Anna University visiting Dr. Anand for microgrid inverter calibration.",
+      "full_name": "Kavitha Rajan",
+      "organization": "Anna University",
+      "host_name": "Dr. Anand",
+      "visit_purpose": "Microgrid inverter calibration",
+      "purpose_category": "RESEARCH_COLLABORATION",
+      "email": "kavitha.rajan@example.test",
+      "phone": "+91-98765-43210",
+      "consents": {
+        "data_processing_consent": true,
+        "voice_processing_consent": true,
+        "photo_consent": true
+      }
+    },
+    {
+      "language": "ta",
+      "spoken_or_typed_input": "வணக்கம், என் பெயர் கார்த்திக். நான் IIT மெட்ராஸ் நிறுவனத்திலிருந்து டாக்டர் மீராவை சந்திக்க வந்துள்ளேன்.",
+      "full_name": "கார்த்திக் சுப்பிரமணியன்",
+      "organization": "IIT Madras",
+      "host_name": "Dr. Meera",
+      "visit_purpose": "Smart meter telemetry review",
+      "purpose_category": "MEETING",
+      "email": "karthik@example.test",
+      "phone": "",
+      "consents": {
+        "data_processing_consent": true,
+        "voice_processing_consent": false,
+        "photo_consent": false
+      }
+    }
+  ],
+  "sample_admin_decisions": {
+    "approve_payload": {
+      "confirm": true,
+      "issue_qr": true,
+      "expires_hours": 12,
+      "follow_up_notes": "Escort required inside High-Voltage Bay 2."
+    },
+    "reject_payload": {
+      "reason": "Host is traveling; please reschedule for tomorrow."
+    }
+  },
+  "sample_privacy_data_request": {
+    "request_type": "CORRECTION",
+    "reason": "Please update my organization name from Anna Univ to Anna University CEG."
+  }
+}
